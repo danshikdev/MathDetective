@@ -87,7 +87,7 @@ def classify(instr: str, groups: list[str], items: list[tuple[str, int]], clue: 
         "instructions": instr, "groups": groups + [f"Топ {i}" for i in range(len(groups) + 1, 5)],
         "numberGroups": len(groups), "gameLevel": 1, "time": 0, "percentajeQuestions": 100,
         "customMessages": False,
-        "wordsGame": [{"type": 0, "x": 0, "y": 0, "author": "", "alt": "", "url": "", "audio": "",
+        "wordsGame": [{"type": 1, "x": 0, "y": 0, "author": "", "alt": "", "url": "", "audio": "",
                        "eText": t, "color": "#1e1b4b", "backcolor": "#ffffff", "group": g,
                        "msgHit": "", "msgError": ""} for t, g in items],
     }, instr, clue=clue)
