@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="kk" id="exe-index">
+<head>
+<meta charset="utf-8">
+<meta name="generator" content="eXeLearning">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="exe-pass-score" content="5">
+<link rel="license" type="text/html" href="https://creativecommons.org/licenses/by-sa/4.0/">
+<title>Математикалық детектив: логика мен есептер әлемі</title>
+<link rel="icon" type="image/x-icon" href="libs/favicon.ico">
+<meta name="description" content="Логика, сандық заңдылықтар және қызықты есептер бойынша интерактивті курс.">
+<script>document.querySelector("html").classList.add("js");</script><script src="libs/jquery/jquery.min.js"> </script><script src="libs/common_i18n.js"> </script><script src="libs/common.js"> </script><script src="libs/exe_export.js"> </script><script src="libs/bootstrap/bootstrap.bundle.min.js"> </script><link rel="stylesheet" href="libs/bootstrap/bootstrap.min.css">
+<script src="idevices/text/text.js"></script><link rel="stylesheet" href="idevices/text/text.css">
+<link rel="stylesheet" href="content/css/base.css"><script src="theme/style.js"> </script><link rel="stylesheet" href="theme/style.css">
+<script src="libs/exe_math/tex-mml-svg.js"> </script>
+<style>
+/* «Математикалық детектив» — detective theme on top of eXeLearning "base" */
+:root { --md-ink:#1e1b4b; --md-violet:#6d28d9; --md-violet-soft:#ede9fe; --md-gold:#f59e0b; --md-ok:#059669; --md-bad:#dc2626; }
+body { color: var(--md-ink); background: #f6f5fb; }
+#siteNav { background: linear-gradient(180deg,#1e1b4b,#312e81) !important; }
+#siteNav a { color: #e0e7ff !important; border-radius: 10px; }
+#siteNav a.active, #siteNav a:hover { background: rgba(255,255,255,.14) !important; color: #fff !important; }
+.page-title, #header h1, header .page-title { color: var(--md-violet) !important; font-weight: 800; }
+.box { border-radius: 18px !important; border: 1px solid #e4e1f5 !important; box-shadow: 0 6px 24px rgba(49,46,129,.07); overflow: hidden; background:#fff; }
+.box-head { background: #fff; }
+.box-title { color: var(--md-ink) !important; font-weight: 800 !important; }
+.box-content { background: #fff !important; }
+
+.md-hero { background: linear-gradient(135deg,#1e1b4b 0%,#4c1d95 60%,#7c3aed 100%); color:#fff; border-radius:20px; padding:32px 30px; margin-bottom:22px; position:relative; overflow:hidden; }
+.md-hero::after { content:"🔍"; position:absolute; right:24px; top:14px; font-size:96px; opacity:.18; }
+.md-hero h1 { color:#fff !important; font-size:2em; line-height:1.15; margin:.3em 0 .5em; }
+.md-hero p { color:#e9e5ff; font-size:1.05em; max-width:46em; }
+.md-hero-badge { display:inline-block; background:rgba(255,255,255,.16); border-radius:999px; padding:4px 14px; font-size:.78em; letter-spacing:.08em; font-weight:700; }
+.md-hero-stats { display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; }
+.md-hero-stats span { background:#fff; color:var(--md-ink); border-radius:12px; padding:7px 14px; font-weight:700; font-size:.92em; }
+
+.md-map { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:12px; margin:6px 0 20px; }
+.md-map-item { background:var(--md-violet-soft); border-radius:16px; padding:14px; display:flex; flex-direction:column; gap:4px; border:2px solid transparent; }
+.md-map-item b { width:34px; height:34px; border-radius:50%; background:var(--md-violet); color:#fff; display:grid; place-items:center; }
+.md-map-item span { font-weight:800; }
+.md-map-item small { color:#5b5784; }
+.md-map-final { background:#fef3c7; border-color:var(--md-gold); }
+.md-map-final b { background:var(--md-gold); }
+
+.md-case { background:linear-gradient(135deg,#1e1b4b,#3b0764); color:#fff; border-radius:18px; padding:22px 24px; position:relative; overflow:hidden; }
+.md-case::after { content:"🕵️"; position:absolute; right:18px; bottom:-6px; font-size:84px; opacity:.22; }
+.md-case h2 { color:#fff !important; margin:.15em 0 .45em; font-size:1.6em; }
+.md-case-no { display:inline-block; background:var(--md-gold); color:#1e1b4b; font-weight:900; border-radius:8px; padding:2px 10px; font-size:.8em; letter-spacing:.1em; }
+.md-story { color:#ede9fe; font-size:1.04em; max-width:44em; }
+.md-goal { background:rgba(255,255,255,.12); border-radius:12px; padding:10px 14px; color:#fff; margin-bottom:0; }
+
+.md-clue { margin-top:14px; background:#fef3c7; border:2px dashed var(--md-gold); border-radius:14px; padding:12px 16px; color:#78350f; }
+.md-tip { margin-top:14px; background:#ecfdf5; border-left:5px solid var(--md-ok); border-radius:10px; padding:12px 16px; color:#064e3b; }
+.md-example { background:#f5f3ff; border:1px solid #ddd6fe; border-radius:16px; padding:16px 20px; }
+.md-example-h { font-weight:800; color:var(--md-violet); font-size:1.1em; margin-bottom:8px; }
+.md-answer { display:inline-block; background:var(--md-violet); color:#fff; font-weight:800; border-radius:10px; padding:6px 14px; }
+.md-true { color:var(--md-ok); font-weight:800; }
+.md-false { color:var(--md-bad); font-weight:800; }
+.md-note { color:#5b5784; font-size:.95em; }
+.md-list li { margin:.3em 0; }
+.md-steps li { margin:.45em 0; }
+
+.md-table { border-collapse:separate; border-spacing:0; width:100%; margin:10px 0 6px; border:1px solid #e4e1f5; border-radius:14px; overflow:hidden; }
+.md-table th { background:var(--md-violet); color:#fff; text-align:left; padding:9px 12px; }
+.md-table td { padding:9px 12px; border-top:1px solid #ece9f8; background:#fff; }
+.md-table tr:nth-child(even) td { background:#faf9ff; }
+@media (max-width:640px){ .md-hero{padding:22px 18px} .md-hero h1{font-size:1.5em} .md-table{font-size:.88em} }
+@media (min-width:768px){ #siteNav { min-height: 100vh; } }
+.box-head .box-icon, .box-head img { margin-right: 6px; }
+
+</style>
+<script>
+function mdKk(){
+ var T={'Skip to content':'Мазмұнға өту','Menu':'Мәзір','Previous':'Алдыңғы','Next':'Келесі',
+        'Toggle content':'Жасыру/көрсету','Search':'Іздеу','Page':'Бет','Jugadores:':'Ойыншылар:'};
+ var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;
+ while((n=w.nextNode())){var k=n.nodeValue.trim(); if(T[k]) n.nodeValue=n.nodeValue.replace(k,T[k]);
+   else if(/^Page \d/.test(k)) n.nodeValue=n.nodeValue.replace('Page','Бет');}
+ document.querySelectorAll('[title],[aria-label]').forEach(function(e){['title','aria-label'].forEach(function(a){
+   var v=e.getAttribute(a); if(v&&T[v.trim()]) e.setAttribute(a,T[v.trim()]);});});
+}
+function mdNav(){ if(window.innerWidth<768 && window.jQuery && window.myTheme && !document.body.classList.contains('siteNav-off')){ jQuery('body').addClass('siteNav-off'); try{myTheme.navExpanded(false); myTheme.params('add');}catch(e){} } }
+document.addEventListener('DOMContentLoaded',function(){mdKk(); setTimeout(mdNav,0);}); window.addEventListener('load',function(){mdKk(); setTimeout(mdKk,1500);});
+</script>
+</head>
+<body class="exe-export exe-web-site">
+<script>document.body.className+=" js"</script>
+<div class="exe-content exe-export pre-js siteNav-hidden"><a href="#20261203012458VJLSD5" id="skipNav">Skip to content</a> <nav id="siteNav">
+<ul>
+<li class="active"> <a href="index.html" class="active main-node no-ch">Басты бет</a>
+</li>
+<li> <a href="html/1-.html" class="no-ch">1. Логикаға кіріспе</a>
+</li>
+<li> <a href="html/2-.html" class="no-ch">2. Сандық заңдылықтар</a>
+</li>
+<li> <a href="html/3-.html" class="no-ch">3. Қызықты жұмбақтар</a>
+</li>
+<li> <a href="html/4-.html" class="no-ch">4. Құпия сандар</a>
+</li>
+<li> <a href="html/5-.html" class="no-ch">5. Өмірдегі математика</a>
+</li>
+<li> <a href="html/6-.html" class="no-ch">6. Күрделі логика</a>
+</li>
+<li> <a href="html/7-.html" class="no-ch">7. Қорытынды іс</a>
+</li>
+</ul>
+</nav><main id="20261203012458VJLSD5" class="page"> 
+<header class="main-header"> <p class="page-counter"> <span class="page-counter-label">Page </span><span class="page-counter-content"> <strong class="page-counter-current-page">1</strong><span class="page-counter-sep">/</span><strong class="page-counter-total">8</strong></span></p>
+
+<div class="package-header"><p class="package-title">Математикалық детектив: логика мен есептер әлемі</p>
+<p class="package-subtitle">7–9-сынып оқушыларына арналған онлайн-курс</p></div>
+<div class="page-header"><h1 class="page-title">Басты бет</h1></div>
+</header><div id="page-content-20261203012458VJLSD5" class="page-content">
+<article id="20261203012458APBPXX" class="box">
+<header class="box-head">
+<div class="box-icon exe-icon">
+<img src="theme/icons/objectives.png" alt="" style="display:block;object-fit:contain;">
+</div>
+<h1 class="box-title">Курс туралы</h1>
+<button class="box-toggle box-toggle-on" title="Toggle content">
+<span>Toggle content</span>
+</button></header>
+<div class="box-content">
+<div id="20261203012458CF13KW" class="idevice_node text" data-idevice-path="idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;20261203012458CF13KW&quot;}">
+<div class="exe-text-template"><div class="textIdeviceContent"><div class="exe-text-activity"><div><div class="exe-text">
+<div class="md-hero">
+  <div class="md-hero-badge">BILIM ACADEMY · 7–9 СЫНЫП</div>
+  <h1>Математикалық детектив: логика мен есептер әлемі</h1>
+  <p>Сен — жас детективсің. Алдыңда жеті құпия іс тұр. Әр істе теорияны оқисың, ойын ойнайсың,
+  тест тапсырасың және <b>улика</b> — бір цифр аласың. Жеті істің соңында барлық улика бір кодқа жиналып,
+  <b>құпия сейфті</b> ашады.</p>
+  <div class="md-hero-stats"><span>🕵️ 7 іс</span><span>🎮 13 ойын</span><span>⏱ 2–3 сағат</span><span>🇰🇿 қазақ тілінде</span></div>
+</div>
+<h2>Курстың мақсаты</h2>
+<p>Логикалық ойлауды дамыту, сандық заңдылықтарды табуға үйрету және математиканы өмірлік жағдайларда қолдану.</p>
+<h2>Курс соңында сен:</h2>
+<ul class="md-list">
+<li>ақиқат және жалған тұжырымдарды ажыратасың, «және», «немесе», «емес» байланыстарын қолданасың;</li>
+<li>арифметикалық және геометриялық тізбектерді жалғастырасың;</li>
+<li>жұмбақ есептерді, жас туралы және логикалық кесте есептерін шешесің;</li>
+<li>пайыз, уақыт, жол және ақшаға байланысты өмірлік есептерді есептейсің.</li>
+</ul></div><p class="clearfix"></p></div></div></div></div>
+</div>
+</div>
+</article><article id="20261203012458OPNDXO" class="box">
+<header class="box-head">
+<div class="box-icon exe-icon">
+<img src="theme/icons/roadmap.png" alt="" style="display:block;object-fit:contain;">
+</div>
+<h1 class="box-title">Істер картасы</h1>
+<button class="box-toggle box-toggle-on" title="Toggle content">
+<span>Toggle content</span>
+</button></header>
+<div class="box-content">
+<div id="20261203012458PQ66JE" class="idevice_node text" data-idevice-path="idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;20261203012458PQ66JE&quot;}">
+<div class="exe-text-template"><div class="textIdeviceContent"><div class="exe-text-activity"><div><div class="exe-text">
+<div class="md-map">
+  <div class="md-map-item"><b>1</b><span>Логикаға кіріспе</span><small>Үш қорап құпиясы</small></div>
+  <div class="md-map-item"><b>2</b><span>Сандық заңдылықтар</span><small>Шифрланған сейф</small></div>
+  <div class="md-map-item"><b>3</b><span>Қызықты жұмбақтар</span><small>Жұмбақ хат</small></div>
+  <div class="md-map-item"><b>4</b><span>Құпия сандар</span><small>Құпия кроссворд</small></div>
+  <div class="md-map-item"><b>5</b><span>Өмірдегі математика</span><small>Дүкендегі жұмбақ</small></div>
+  <div class="md-map-item"><b>6</b><span>Күрделі логика</span><small>Кім кінәлі?</small></div>
+  <div class="md-map-item md-map-final"><b>7</b><span>Қорытынды іс</span><small>Сейфті аш!</small></div>
+</div>
+<h2>Қалай оқимыз?</h2>
+<ol class="md-steps">
+<li><b>Іс туралы</b> оқы — не болғанын біл.</li>
+<li><b>Теория</b> мен <b>мысалды</b> мұқият талда.</li>
+<li><b>Ойындарда</b> жаттық — қате болса, түсіндірмені оқып, қайта ойна.</li>
+<li><b>Қорытынды тестте</b> 60%-дан жоғары жина — <b>улика</b> аласың.</li>
+</ol>
+<p class="md-note">Мәзірдегі істерді ретімен ашып отыр. Сол жақтағы мәзір немесе беттің жоғарғы жағындағы көрсеткілер арқылы ауыс.</p></div><p class="clearfix"></p></div></div></div></div>
+</div>
+</div>
+</article>
+</div></main><div class="nav-buttons">
+<span class="nav-button nav-button-left" aria-hidden="true"><span>Previous</span></span>
+<a href="html/1-.html" title="Next" class="nav-button nav-button-right"><span>Next</span></a>
+</div>
+<footer id="siteFooter"><div id="siteFooterContent"> <div id="packageLicense" class="cc cc-by-sa"> <p> <span class="license-label">License: </span><a href="https://creativecommons.org/licenses/by-sa/4.0/" class="license">creative commons: attribution - share alike 4.0</a></p>
+</div>
+<div id="siteUserFooter"> <div><p>«Білім беруді цифрландыру» пәні бойынша оқу жобасы · Bilim Academy</p></div>
+</div></div></footer>
+</div>
+
+</body>
+</html>
