@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мұғалім панелі — Математикалық детектив</title>
+<style>
+  :root { --ink:#1e1b4b; --violet:#6d28d9; --soft:#ede9fe; --line:#e4e1f5; --bad:#dc2626; --ok:#059669; }
+  * { box-sizing:border-box; }
+  html.locked body { visibility:hidden; }
+  body { margin:0; font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:#f6f5fb; }
+  header { background:linear-gradient(135deg,#1e1b4b 0%,#4c1d95 60%,#7c3aed 100%); color:#fff; }
+  .bar { max-width:1040px; margin:0 auto; padding:18px 24px; display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+  .bar h1 { font-size:1.3em; margin:0; flex:1; }
+  .bar small { display:block; color:#ddd6fe; font-weight:500; font-size:.72em; }
+  .bar a, .bar button { color:#fff; background:rgba(255,255,255,.16); border:0; border-radius:999px; padding:8px 16px; font:inherit; font-weight:700; font-size:.9em; text-decoration:none; cursor:pointer; }
+  .bar a:hover, .bar button:hover { background:rgba(255,255,255,.26); }
+  main { max-width:1040px; margin:0 auto; padding:24px; display:grid; grid-template-columns:minmax(0,360px) minmax(0,1fr); gap:20px; align-items:start; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:18px; padding:22px; box-shadow:0 6px 24px rgba(49,46,129,.06); }
+  .card + .card { margin-top:20px; }
+  h2 { margin:0 0 4px; font-size:1.15em; }
+  .sub { margin:0 0 10px; color:#5b5784; font-size:.92em; }
+  label { display:block; font-weight:700; font-size:.88em; margin:12px 0 5px; }
+  input, select { width:100%; font:inherit; padding:10px 12px; border:2px solid var(--line); border-radius:11px; color:var(--ink); background:#fff; }
+  input:focus, select:focus { outline:none; border-color:#a78bfa; }
+  .row { display:flex; gap:8px; }
+  .row input { flex:1; min-width:0; }
+  .primary { width:100%; margin-top:18px; border:0; background:var(--violet); color:#fff; font:inherit; font-weight:700; padding:11px; border-radius:12px; cursor:pointer; }
+  .primary:hover { background:#5b21b6; }
+  .primary:disabled { opacity:.6; cursor:wait; }
+  .ghost { border:0; background:var(--soft); color:var(--violet); font:inherit; font-weight:700; font-size:.88em; padding:8px 12px; border-radius:10px; cursor:pointer; white-space:nowrap; }
+  .ghost:hover { background:#ddd6fe; }
+  .danger { background:#fef2f2; color:var(--bad); }
+  .danger:hover { background:#fee2e2; }
+  .msg { margin-top:12px; border-radius:10px; padding:10px 12px; font-size:.9em; }
+  .msg.err { background:#fef2f2; color:var(--bad); }
+  .msg.ok { background:#ecfdf5; color:var(--ok); }
+  .share { margin-top:14px; background:#f5f3ff; border:1px dashed #c4b5fd; border-radius:12px; padding:12px; }
+  .share pre { margin:0 0 10px; white-space:pre-wrap; font:14px/1.5 ui-monospace,Menlo,monospace; }
+  .head { display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin-bottom:12px; }
+  .count { color:#5b5784; font-weight:600; font-size:.92em; }
+  .tablewrap { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-size:.93em; }
+  th { text-align:left; color:#5b5784; font-weight:700; font-size:.82em; text-transform:uppercase; letter-spacing:.04em; padding:8px; border-bottom:2px solid var(--line); }
+  td { padding:10px 8px; border-bottom:1px solid var(--line); vertical-align:middle; }
+  td.login { font-family:ui-monospace,Menlo,monospace; }
+  td.act { text-align:right; }
+  .role { display:inline-block; border-radius:999px; padding:2px 10px; font-size:.82em; font-weight:700; background:var(--soft); color:var(--violet); }
+  .role.teacher { background:#fef3c7; color:#92400e; }
+  .empty { color:#5b5784; text-align:center; padding:24px 0; }
+  [hidden] { display:none !important; }
+  @media (max-width:860px) {
+    main { grid-template-columns:minmax(0,1fr); padding:16px; }
+    td.date, th.date { display:none; }
+    td, th { padding:8px 6px; }
+    .ghost.danger { padding:6px 8px; font-size:.8em; white-space:normal; }
+  }
+</style>
+<script>document.documentElement.classList.add('locked');</script>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <h1>Мұғалім панелі <small id="me"></small></h1>
+    <a href="index.html">Курсқа өту</a>
+    <button type="button" id="logout">Шығу</button>
+  </div>
+</header>
+<main>
+  <div>
+    <form class="card" id="form-add" novalidate>
+      <h2>Қатысушы қосу</h2>
+      <p class="sub">Оқушыға логин мен құпия сөз жасаңыз, сосын дайын хабарды жіберіңіз.</p>
+      <label for="a-name">Аты-жөні</label>
+      <input id="a-name" type="text" required>
+      <label for="a-login">Логин (латынша)</label>
+      <input id="a-login" type="text" autocapitalize="none" spellcheck="false" placeholder="aigerim" required>
+      <label for="a-pass">Құпия сөз</label>
+      <div class="row">
+        <input id="a-pass" type="text" spellcheck="false" required>
+        <button type="button" class="ghost" id="gen">Жаңасы</button>
+      </div>
+      <label for="a-role">Рөлі</label>
+      <select id="a-role">
+        <option value="student">Оқушы</option>
+        <option value="teacher">Мұғалім</option>
+      </select>
+      <button class="primary" type="submit">Қосу</button>
+      <div id="add-msg" class="msg" role="status" hidden></div>
+      <div id="share" class="share" hidden>
+        <pre id="share-text"></pre>
+        <button type="button" class="ghost" id="copy">Хабарды көшіру</button>
+      </div>
+    </form>
+
+    <form class="card" id="form-pass" novalidate>
+      <h2>Менің құпия сөзім</h2>
+      <label for="p-old">Қазіргі құпия сөз</label>
+      <input id="p-old" type="password" autocomplete="current-password" required>
+      <label for="p-new">Жаңа құпия сөз (кемінде 6 таңба)</label>
+      <input id="p-new" type="password" autocomplete="new-password" required>
+      <button class="primary" type="submit">Өзгерту</button>
+      <div id="pass-msg" class="msg" role="status" hidden></div>
+    </form>
+  </div>
+
+  <section class="card">
+    <div class="head">
+      <h2>Курс қатысушылары</h2>
+      <span class="count" id="count"></span>
+    </div>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Аты-жөні</th><th>Логин</th><th>Рөлі</th><th class="date">Қосылды</th><th></th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+    <div id="list-msg" class="msg" role="status" hidden></div>
+  </section>
+</main>
+<script type="module">
+  import * as s from './auth-session.js';
+
+  const $ = (id) => document.getElementById(id);
+  const show = (el, text, ok) => { el.textContent = text; el.className = 'msg ' + (ok ? 'ok' : 'err'); el.hidden = false; };
+  const COURSE_URL = new URL('login.html', location.href).href.replace(/login\.html$/, '');
+  const ROLE = { student: 'Оқушы', teacher: 'Мұғалім' };
+
+  function newPassword() {
+    const abc = 'abcdefghjkmnpqrstuvwxyz23456789';
+    const bytes = crypto.getRandomValues(new Uint8Array(8));
+    return Array.from(bytes, (b) => abc[b % abc.length]).join('');
+  }
+  $('a-pass').value = newPassword();
+  $('gen').onclick = () => { $('a-pass').value = newPassword(); };
+
+  let leaving = false;
+  s.watch((access) => {
+    if (leaving) return;
+    if (!access) { leaving = true; location.replace('login.html?next=' + encodeURIComponent(location.pathname)); return; }
+    if (access.member.role !== 'teacher') { leaving = true; location.replace('index.html'); return; }
+    $('me').textContent = access.member.name + ' · ' + access.member.login;
+    document.documentElement.classList.remove('locked');
+    load();
+  });
+  $('logout').onclick = () => { leaving = true; s.logout().then(() => location.replace('login.html')); };
+
+  async function load() {
+    try {
+      const list = await s.listMembers();
+      list.sort((a, b) => (a.role === b.role ? (a.name || '').localeCompare(b.name || '', 'kk') : a.role === 'teacher' ? -1 : 1));
+      const students = list.filter((m) => m.role === 'student').length;
+      $('count').textContent = `Оқушы: ${students} · Мұғалім: ${list.length - students}`;
+      const tbody = $('rows');
+      tbody.replaceChildren();
+      if (!list.length) tbody.innerHTML = '<tr><td colspan="5" class="empty">Әзірге ешкім жоқ</td></tr>';
+      for (const m of list) {
+        const tr = document.createElement('tr');
+        const date = typeof m.createdAt === 'number' ? new Date(m.createdAt).toLocaleDateString('ru-RU') : '';
+        tr.innerHTML = '<td class="name"></td><td class="login"></td><td><span class="role"></span></td><td class="date"></td><td class="act"></td>';
+        tr.querySelector('.name').textContent = m.name || '';
+        tr.querySelector('.login').textContent = m.login || '';
+        const role = tr.querySelector('.role');
+        role.textContent = ROLE[m.role] || m.role;
+        if (m.role === 'teacher') role.classList.add('teacher');
+        tr.querySelector('.date').textContent = date;
+        if (m.uid !== s.currentUid()) {
+          const btn = document.createElement('button');
+          btn.type = 'button'; btn.className = 'ghost danger'; btn.textContent = 'Рұқсатты алу';
+          btn.onclick = () => revoke(m, btn);
+          tr.querySelector('.act').appendChild(btn);
+        }
+        tbody.appendChild(tr);
+      }
+    } catch (e) { show($('list-msg'), s.errorText(e)); }
+  }
+
+  // Бірінші басу — сұрау, екіншісі — орындау (браузер терезесінсіз).
+  async function revoke(m, btn) {
+    if (!btn.dataset.sure) {
+      btn.dataset.sure = '1'; btn.textContent = 'Растау?';
+      setTimeout(() => { if (btn.isConnected) { delete btn.dataset.sure; btn.textContent = 'Рұқсатты алу'; } }, 4000);
+      return;
+    }
+    btn.disabled = true;
+    try { await s.removeMember(m.uid); await load(); }
+    catch (e) { show($('list-msg'), s.errorText(e)); btn.disabled = false; }
+  }
+
+  $('form-add').onsubmit = async (ev) => {
+    ev.preventDefault();
+    const out = $('add-msg'), btn = ev.target.querySelector('.primary');
+    const name = $('a-name').value.trim();
+    const login = $('a-login').value.trim().toLowerCase();
+    const password = $('a-pass').value.trim();
+    const role = $('a-role').value;
+    $('share').hidden = true;
+    if (!name) return show(out, 'Аты-жөнін жазыңыз.');
+    if (!/^[a-z0-9._-]{3,30}$/.test(login)) return show(out, 'Логин: 3–30 таңба, тек латын әріптері, сандар, нүкте, сызықша.');
+    if (password.length < 6) return show(out, 'Құпия сөз кемінде 6 таңбадан тұруы керек.');
+    btn.disabled = true; out.hidden = true;
+    try {
+      await s.createMember({ name, login, password, role });
+      show(out, `${name} қосылды.`, true);
+      $('share-text').textContent =
+        `«Математикалық детектив» курсы\n${COURSE_URL}\nЛогин: ${login}\nҚұпия сөз: ${password}`;
+      $('share').hidden = false;
+      $('a-name').value = ''; $('a-login').value = ''; $('a-pass').value = newPassword(); $('a-role').value = 'student';
+      load();
+    } catch (e) { show(out, s.errorText(e)); }
+    btn.disabled = false;
+  };
+
+  $('copy').onclick = async () => {
+    try { await navigator.clipboard.writeText($('share-text').textContent); $('copy').textContent = 'Көшірілді ✓'; }
+    catch { $('copy').textContent = 'Мәтінді белгілеп көшіріңіз'; }
+    setTimeout(() => { $('copy').textContent = 'Хабарды көшіру'; }, 2000);
+  };
+
+  $('form-pass').onsubmit = async (ev) => {
+    ev.preventDefault();
+    const out = $('pass-msg'), btn = ev.target.querySelector('.primary');
+    if ($('p-new').value.length < 6) return show(out, 'Жаңа құпия сөз кемінде 6 таңбадан тұруы керек.');
+    btn.disabled = true;
+    try {
+      await s.changePassword($('p-old').value, $('p-new').value);
+      show(out, 'Құпия сөз өзгертілді.', true); ev.target.reset();
+    } catch (e) { show(out, e && e.code === 'auth/invalid-credential' ? 'Қазіргі құпия сөз қате.' : s.errorText(e)); }
+    btn.disabled = false;
+  };
+</script>
+</body>
+</html>

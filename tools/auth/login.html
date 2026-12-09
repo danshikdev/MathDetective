@@ -20,9 +20,6 @@
   main { display:flex; align-items:center; justify-content:center; padding:40px 24px; }
   .card { width:100%; max-width:400px; background:#fff; border:1px solid #e4e1f5; border-radius:20px; padding:28px;
           box-shadow:0 8px 32px rgba(49,46,129,.08); }
-  .tabs { display:grid; grid-template-columns:1fr 1fr; background:var(--soft); border-radius:12px; padding:4px; margin-bottom:22px; }
-  .tabs button { border:0; background:transparent; font:inherit; font-weight:700; font-size:15px; color:#5b5784; padding:10px; border-radius:9px; cursor:pointer; }
-  .tabs button[aria-selected="true"] { background:#fff; color:var(--violet); box-shadow:0 2px 8px rgba(49,46,129,.1); }
   h2 { margin:0 0 4px; font-size:1.35em; }
   .sub { margin:0 0 18px; color:#5b5784; font-size:.95em; }
   label { display:block; font-weight:700; font-size:.9em; margin:12px 0 6px; }
@@ -54,34 +51,15 @@
 </section>
 <main>
   <div class="card">
-    <div class="tabs" role="tablist">
-      <button type="button" role="tab" id="tab-login" aria-selected="true">Кіру</button>
-      <button type="button" role="tab" id="tab-register" aria-selected="false">Тіркелу</button>
-    </div>
-
     <form id="form-login" novalidate>
       <h2>Курсқа кіру</h2>
-      <p class="sub">Тіркелген email мен құпия сөзді енгізіңіз.</p>
-      <label for="l-email">Email</label>
-      <input id="l-email" type="email" autocomplete="email" required>
+      <p class="sub">Логин мен құпия сөзді мұғаліміңіз береді.</p>
+      <label for="l-login">Логин</label>
+      <input id="l-login" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required>
       <label for="l-pass">Құпия сөз</label>
       <input id="l-pass" type="password" autocomplete="current-password" required>
       <button class="primary" type="submit">Кіру</button>
-      <button class="link" type="button" id="forgot">Құпия сөзді ұмыттыңыз ба?</button>
     </form>
-
-    <form id="form-register" novalidate hidden>
-      <h2>Курсқа жазылу</h2>
-      <p class="sub">Тіркеліп, курсты бірден бастаңыз.</p>
-      <label for="r-name">Аты-жөні</label>
-      <input id="r-name" type="text" autocomplete="name" required>
-      <label for="r-email">Email</label>
-      <input id="r-email" type="email" autocomplete="email" required>
-      <label for="r-pass">Құпия сөз (кемінде 6 таңба)</label>
-      <input id="r-pass" type="password" autocomplete="new-password" minlength="6" required>
-      <button class="primary" type="submit">Тіркелу</button>
-    </form>
-
     <div id="msg" class="msg" role="status" hidden></div>
   </div>
 </main>
@@ -91,51 +69,35 @@
   const $ = (id) => document.getElementById(id);
   const msg = $('msg');
   const show = (text, ok) => { msg.textContent = text; msg.className = 'msg ' + (ok ? 'ok' : 'err'); msg.hidden = false; };
+  const params = new URLSearchParams(location.search);
 
   // Тек осы сайттың ішіндегі бетке қайтарамыз.
   function target() {
-    const next = new URLSearchParams(location.search).get('next');
+    const next = params.get('next');
     if (next && next.startsWith('/') && !next.startsWith('//')) return next;
     return new URL('index.html', location.href).pathname;
   }
 
-  if (!s.configured) show('Firebase баптаулары әлі қосылмаған (tools/auth/firebase-config.js).');
+  const REASONS = {
+    denied: 'Сізге курсқа рұқсат берілмеген. Мұғаліміңізге хабарласыңыз.',
+    error: 'Жүйеге қосылу мүмкін болмады. Бетті жаңартып көріңіз.',
+  };
+  if (REASONS[params.get('reason')]) show(REASONS[params.get('reason')]);
 
   let busy = false;
-  s.watch((user) => { if (user && user !== 'open' && !busy) location.replace(target()); });
+  s.watch((access, reason) => {
+    if (access) { location.replace(target()); return; }
+    if (busy && REASONS[reason]) { show(REASONS[reason]); busy = false; $('form-login').querySelector('.primary').disabled = false; }
+  });
 
-  function selectTab(register) {
-    $('tab-login').setAttribute('aria-selected', String(!register));
-    $('tab-register').setAttribute('aria-selected', String(register));
-    $('form-login').hidden = register;
-    $('form-register').hidden = !register;
-    msg.hidden = true;
-  }
-  $('tab-login').onclick = () => selectTab(false);
-  $('tab-register').onclick = () => selectTab(true);
-
-  async function run(form, action) {
-    const btn = form.querySelector('.primary');
+  $('form-login').onsubmit = async (ev) => {
+    ev.preventDefault();
+    const btn = ev.target.querySelector('.primary');
+    const name = $('l-login').value.trim();
+    if (!name) { show('Логинді енгізіңіз.'); return; }
     btn.disabled = true; busy = true; msg.hidden = true;
-    try { await action(); location.replace(target()); }
+    try { await s.login(name, $('l-pass').value); }
     catch (e) { show(s.errorText(e)); btn.disabled = false; busy = false; }
-  }
-
-  $('form-login').onsubmit = (ev) => {
-    ev.preventDefault();
-    run(ev.target, () => s.login($('l-email').value.trim(), $('l-pass').value));
-  };
-  $('form-register').onsubmit = (ev) => {
-    ev.preventDefault();
-    const name = $('r-name').value.trim();
-    if (!name) { show('Аты-жөніңізді жазыңыз.'); return; }
-    run(ev.target, () => s.register(name, $('r-email').value.trim(), $('r-pass').value));
-  };
-  $('forgot').onclick = async () => {
-    const email = $('l-email').value.trim();
-    if (!email) { show('Алдымен email-ді жазыңыз.'); return; }
-    try { await s.resetPassword(email); show('Құпия сөзді қалпына келтіру сілтемесі ' + email + ' поштасына жіберілді.', true); }
-    catch (e) { show(s.errorText(e)); }
   };
 </script>
 </body>

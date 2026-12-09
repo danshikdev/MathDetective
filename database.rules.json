@@ -1,0 +1,12 @@
+{
+  "rules": {
+    "members": {
+      ".read": "auth != null && (auth.uid === 'oNMHx1826OSMlsuC0sCQfX587xz1' || root.child('members').child(auth.uid).child('role').val() === 'teacher')",
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && (auth.uid === 'oNMHx1826OSMlsuC0sCQfX587xz1' || root.child('members').child(auth.uid).child('role').val() === 'teacher')",
+        ".validate": "newData.hasChildren(['name', 'login', 'role']) && (newData.child('role').val() === 'student' || newData.child('role').val() === 'teacher')"
+      }
+    }
+  }
+}

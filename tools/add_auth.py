@@ -12,7 +12,7 @@ SRC = ROOT / "tools" / "auth"
 site = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "docs"
 MARK = "<!-- md-auth -->"
 
-for name in ("auth-guard.js", "auth-session.js", "firebase-config.js", "login.html"):
+for name in ("auth-guard.js", "auth-session.js", "firebase-config.js", "login.html", "teacher.html"):
     shutil.copy2(SRC / name, site / name)
 
 pages = [site / "index.html", *sorted((site / "html").glob("*.html"))]
