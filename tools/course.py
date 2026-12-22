@@ -1,42 +1,29 @@
 """«Математикалық детектив» — course content (Kazakh). Run build.py to produce the .elpx."""
+from course8 import LEVEL8
 from elpx import Block, Page, text
+from extra7 import EXTRA7, RECAP7
 from games import (classify, complete, crossword, flipcards, identify, padlock, quiz, relate,
                    sort_phrases, trivial, true_false)
+from parts import case_card, clue_note, example, tip, video_block
 
 TITLE = "Математикалық детектив: логика мен есептер әлемі"
-SUBTITLE = "7–9-сынып оқушыларына арналған онлайн-курс"
+SUBTITLE = "7–8-сынып оқушыларына арналған онлайн-курс"
 # Each case gives one digit; together they open the final safe: 3 1 4 1 5 9 (the first digits of π).
 CODE = "314159"
-
-
-def case_card(n: int, title: str, story: str, goal: str) -> str:
-    return (f'<div class="md-case"><div class="md-case-no">ІС №{n}</div><h2>{title}</h2>'
-            f'<p class="md-story">{story}</p><p class="md-goal"><b>Мақсат:</b> {goal}</p></div>')
-
-
-def clue_note(n: int) -> str:
-    return (f'<div class="md-clue">🔎 <b>Улика №{n}.</b> Қорытынды тестте кемінде 60% жинасаң, '
-            'уликаны — бір цифрды аласың. Оны жазып ал: соңғы істегі сейфтің коды осы цифрлардан тұрады.</div>')
-
-
-def tip(t: str) -> str:
-    return f'<div class="md-tip">💡 {t}</div>'
-
-
-def example(title: str, body: str) -> str:
-    return f'<div class="md-example"><div class="md-example-h">🧩 {title}</div>{body}</div>'
 
 
 # ───────────────────────────────────────────────────────────── home
 home = Page("Басты бет", [
     Block("Курс туралы", [text(f"""
 <div class="md-hero">
-  <div class="md-hero-badge">BILIM ACADEMY · 7–9 СЫНЫП</div>
+  <div class="md-hero-badge">BILIM ACADEMY · 7–8 СЫНЫП</div>
   <h1>{TITLE}</h1>
   <p>Сен — жас детективсің. Алдыңда жеті құпия іс тұр. Әр істе теорияны оқисың, ойын ойнайсың,
   тест тапсырасың және <b>улика</b> — бір цифр аласың. Жеті істің соңында барлық улика бір кодқа жиналып,
   <b>құпия сейфті</b> ашады.</p>
-  <div class="md-hero-stats"><span>🕵️ 7 іс</span><span>🎮 13 ойын</span><span>⏱ 2–3 сағат</span><span>🇰🇿 қазақ тілінде</span></div>
+  <p>Әр бетте екі деңгей бар: алдымен <b>7-сынып</b> материалы, оның астында сол тақырыптың күрделірек <b>8-сынып</b> нұсқасы.
+  Өз сыныбың автоматты түрде ашылады, екіншісін тақырыбын басып аша аласың.</p>
+  <div class="md-hero-stats"><span>🕵️ 7 іс</span><span>🎓 2 деңгей: 7 және 8-сынып</span><span>🎬 16 видеосабақ</span><span>🇰🇿 қазақ тілінде</span></div>
 </div>
 <h2>Курстың мақсаты</h2>
 <p>Логикалық ойлауды дамыту, сандық заңдылықтарды табуға үйрету және математиканы өмірлік жағдайларда қолдану.</p>
@@ -45,22 +32,23 @@ home = Page("Басты бет", [
 <li>ақиқат және жалған тұжырымдарды ажыратасың, «және», «немесе», «емес» байланыстарын қолданасың;</li>
 <li>арифметикалық және геометриялық тізбектерді жалғастырасың;</li>
 <li>жұмбақ есептерді, жас туралы және логикалық кесте есептерін шешесің;</li>
-<li>пайыз, уақыт, жол және ақшаға байланысты өмірлік есептерді есептейсің.</li>
+<li>пайыз, уақыт, жол және ақшаға байланысты өмірлік есептерді есептейсің;</li>
+<li><b>8-сынып:</b> импликация, прогрессия формулалары, квадрат теңдеу, күрделі пайыз және Дирихле принципін қолданасың.</li>
 </ul>""")], "objectives"),
     Block("Істер картасы", [text("""
 <div class="md-map">
-  <div class="md-map-item"><b>1</b><span>Логикаға кіріспе</span><small>Үш қорап құпиясы</small></div>
-  <div class="md-map-item"><b>2</b><span>Сандық заңдылықтар</span><small>Шифрланған сейф</small></div>
-  <div class="md-map-item"><b>3</b><span>Қызықты жұмбақтар</span><small>Жұмбақ хат</small></div>
-  <div class="md-map-item"><b>4</b><span>Құпия сандар</span><small>Құпия кроссворд</small></div>
-  <div class="md-map-item"><b>5</b><span>Өмірдегі математика</span><small>Дүкендегі жұмбақ</small></div>
-  <div class="md-map-item"><b>6</b><span>Күрделі логика</span><small>Кім кінәлі?</small></div>
-  <div class="md-map-item md-map-final"><b>7</b><span>Қорытынды іс</span><small>Сейфті аш!</small></div>
+  <div class="md-map-item"><b>1</b><span>Логикаға кіріспе</span><small><b class="md-g">7</b> Үш қорап құпиясы</small><small><b class="md-g">8</b> Эйлер–Венн, импликация</small></div>
+  <div class="md-map-item"><b>2</b><span>Сандық заңдылықтар</span><small><b class="md-g">7</b> Шифрланған сейф</small><small><b class="md-g">8</b> Прогрессия формулалары</small></div>
+  <div class="md-map-item"><b>3</b><span>Қызықты жұмбақтар</span><small><b class="md-g">7</b> Жұмбақ хат</small><small><b class="md-g">8</b> Бірлескен жұмыс, инвариант</small></div>
+  <div class="md-map-item"><b>4</b><span>Құпия сандар</span><small><b class="md-g">7</b> Құпия кроссворд</small><small><b class="md-g">8</b> Квадрат теңдеу</small></div>
+  <div class="md-map-item"><b>5</b><span>Өмірдегі математика</span><small><b class="md-g">7</b> Дүкендегі жұмбақ</small><small><b class="md-g">8</b> Күрделі пайыз, қоспа</small></div>
+  <div class="md-map-item"><b>6</b><span>Күрделі логика</span><small><b class="md-g">7</b> Кім кінәлі?</small><small><b class="md-g">8</b> Дирихле принципі</small></div>
+  <div class="md-map-item md-map-final"><b>7</b><span>Қорытынды іс</span><small><b class="md-g">7</b> Сейфті аш!</small><small><b class="md-g">8</b> Екінші сейф</small></div>
 </div>
 <h2>Қалай оқимыз?</h2>
 <ol class="md-steps">
 <li><b>Іс туралы</b> оқы — не болғанын біл.</li>
-<li><b>Теория</b> мен <b>мысалды</b> мұқият талда.</li>
+<li><b>Теория</b> мен <b>мысалды</b> мұқият талда, <b>видеосабақты</b> көр.</li>
 <li><b>Ойындарда</b> жаттық — қате болса, түсіндірмені оқып, қайта ойна.</li>
 <li><b>Қорытынды тестте</b> 60%-дан жоғары жина — <b>улика</b> аласың.</li>
 </ol>
@@ -403,3 +391,25 @@ c7 = Page("7. Қорытынды іс", [
 ])
 
 PAGES = [home, c1, c2, c3, c4, c5, c6, c7]
+
+# ───────────────────────────────────────────────────────────── қосымша теория, видео, 8-сынып
+VIDEO7 = {
+    1: ("eLFuNFbMSTg", "Ақиқат және жалған пікірлер"),
+    2: ("KkO_BrRND1s", "Сандар тізбегі және оның заңдылығы"),
+    3: ("mVJfrsvPmAE", "Мәтін есептерді теңдеу құру арқылы шығару"),
+    4: ("BQrXBS9CAPw", "Бір айнымалысы бар сызықтық теңдеу"),
+    5: ("806bDymUfJ0", "Пайызға байланысты мәселе есептер"),
+    6: ("fXC7Qqx7k0k", "Логикалық есептер: байланысты қалай табамыз?"),
+    7: ("lCg_cYKx6rE", "Қайталау: логикалық есептер"),
+}
+for _n, _page in enumerate(PAGES[1:], 1):
+    if _n < 7:
+        _i = next(i for i, b in enumerate(_page.blocks) if b.name.startswith("Теория")) + 1
+        _new = [Block("Теорияны тереңдетеміз", [text(EXTRA7[_n])], "explore"), video_block(*VIDEO7[_n])]
+    else:
+        _i = 1
+        _new = [Block("Теория: еске түсірейік", [text(RECAP7)], "book"), video_block(*VIDEO7[_n])]
+    _page.blocks[_i:_i] = _new
+    for _b in _page.blocks:
+        _b.grade = 7
+    _page.blocks += LEVEL8[_n - 1]

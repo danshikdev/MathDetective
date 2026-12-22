@@ -10,12 +10,12 @@
   html.locked body { visibility:hidden; }
   body { margin:0; font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:#f6f5fb; }
   header { background:linear-gradient(135deg,#1e1b4b 0%,#4c1d95 60%,#7c3aed 100%); color:#fff; }
-  .bar { max-width:1040px; margin:0 auto; padding:18px 24px; display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+  .bar { max-width:1240px; margin:0 auto; padding:18px 24px; display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
   .bar h1 { font-size:1.3em; margin:0; flex:1; }
   .bar small { display:block; color:#ddd6fe; font-weight:500; font-size:.72em; }
   .bar a, .bar button { color:#fff; background:rgba(255,255,255,.16); border:0; border-radius:999px; padding:8px 16px; font:inherit; font-weight:700; font-size:.9em; text-decoration:none; cursor:pointer; }
   .bar a:hover, .bar button:hover { background:rgba(255,255,255,.26); }
-  main { max-width:1040px; margin:0 auto; padding:24px; display:grid; grid-template-columns:minmax(0,360px) minmax(0,1fr); gap:20px; align-items:start; }
+  main { max-width:1240px; margin:0 auto; padding:24px; display:grid; grid-template-columns:minmax(0,320px) minmax(0,1fr); gap:20px; align-items:start; }
   .card { background:#fff; border:1px solid var(--line); border-radius:18px; padding:22px; box-shadow:0 6px 24px rgba(49,46,129,.06); }
   .card + .card { margin-top:20px; }
   h2 { margin:0 0 4px; font-size:1.15em; }
@@ -47,6 +47,17 @@
   td.act { text-align:right; }
   .role { display:inline-block; border-radius:999px; padding:2px 10px; font-size:.82em; font-weight:700; background:var(--soft); color:var(--violet); }
   .role.teacher { background:#fef3c7; color:#92400e; }
+  .help { grid-column:1/-1; }
+  .help summary { cursor:pointer; font-weight:800; }
+  .help ol { margin:12px 0 0; padding-left:1.3em; } .help li { margin:.35em 0; }
+  .hint { margin:5px 0 0; color:#5b5784; font-size:.84em; }
+  td.pass code { font:14px ui-monospace,Menlo,monospace; margin-right:6px; }
+  td.pass .none { color:#5b5784; font-size:.86em; }
+  td.pass { white-space:nowrap; }
+  td .ghost { padding:5px 9px; }
+  td.act .ghost { white-space:normal; line-height:1.25; }
+  @media (max-width:1320px) { td.date, th.date { display:none; } }
+  td select { width:auto; padding:5px 8px; border-width:1px; }
   .empty { color:#5b5784; text-align:center; padding:24px 0; }
   [hidden] { display:none !important; }
   @media (max-width:860px) {
@@ -67,19 +78,37 @@
   </div>
 </header>
 <main>
+  <details class="card help" open>
+    <summary>Оқушыны қалай тіркеймін және логин мен құпия сөз қайда сақталады?</summary>
+    <ol>
+      <li><b>Аты-жөнін жазасыз</b> — сайт логинді өзі ұсынады (Айгерім Серік → aigerim.serik), құпия сөзді де өзі жасайды. Екеуін де өзгертуге болады.</li>
+      <li><b>Сыныбын таңдайсыз</b> (7 немесе 8) және «Қосу» түймесін басасыз.</li>
+      <li><b>Дайын хабарды көшіріп</b>, оқушыға WhatsApp-пен немесе қағазбен бересіз. Ол сілтемені ашып, логин мен құпия сөзін жазып кіреді.</li>
+      <li><b>Сақталатын жері — төмендегі «Курс қатысушылары» тізімі.</b> Оқушы ұмытса, «Көрсету» немесе «Көшіру» түймесін басыңыз. Тізімді тек мұғалімдер көреді.</li>
+      <li>Мұғалімнің құпия сөзі қауіпсіздік үшін сақталмайды: ол тек қосқан сәтте бір рет көрінеді.</li>
+    </ol>
+  </details>
   <div>
     <form class="card" id="form-add" novalidate>
       <h2>Қатысушы қосу</h2>
-      <p class="sub">Оқушыға логин мен құпия сөз жасаңыз, сосын дайын хабарды жіберіңіз.</p>
+      <p class="sub">Логин мен құпия сөзді сайт өзі жасайды.</p>
       <label for="a-name">Аты-жөні</label>
       <input id="a-name" type="text" required>
       <label for="a-login">Логин (латынша)</label>
-      <input id="a-login" type="text" autocapitalize="none" spellcheck="false" placeholder="aigerim" required>
+      <input id="a-login" type="text" autocapitalize="none" spellcheck="false" placeholder="aigerim.serik" required>
+      <p class="hint">Аты-жөні бойынша автоматты толады.</p>
       <label for="a-pass">Құпия сөз</label>
       <div class="row">
         <input id="a-pass" type="text" spellcheck="false" required>
         <button type="button" class="ghost" id="gen">Жаңасы</button>
       </div>
+      <label for="a-grade">Сыныпты таңдаңыз</label>
+      <select id="a-grade" required>
+        <option value="">— таңдаңыз —</option>
+        <option value="7">7-сынып</option>
+        <option value="8">8-сынып</option>
+        <option value="7-8">7 және 8-сынып</option>
+      </select>
       <label for="a-role">Рөлі</label>
       <select id="a-role">
         <option value="student">Оқушы</option>
@@ -110,7 +139,7 @@
       <span class="count" id="count"></span>
     </div>
     <div class="tablewrap"><table>
-      <thead><tr><th>Аты-жөні</th><th>Логин</th><th>Рөлі</th><th class="date">Қосылды</th><th></th></tr></thead>
+      <thead><tr><th>Аты-жөні</th><th>Логин</th><th>Құпия сөз</th><th>Сыныбы</th><th>Рөлі</th><th class="date">Қосылды</th><th></th></tr></thead>
       <tbody id="rows"></tbody>
     </table></div>
     <div id="list-msg" class="msg" role="status" hidden></div>
@@ -132,6 +161,23 @@
   $('a-pass').value = newPassword();
   $('gen').onclick = () => { $('a-pass').value = newPassword(); };
 
+  // Аты-жөнінен логин жасау: «Айгерім Серік» → aigerim.serik; бос болмаса aigerim.serik2, 3, …
+  const LAT = { а:'a',ә:'a',б:'b',в:'v',г:'g',ғ:'g',д:'d',е:'e',ё:'e',ж:'zh',з:'z',и:'i',й:'i',к:'k',қ:'q',л:'l',м:'m',н:'n',ң:'n',
+    о:'o',ө:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ұ:'u',ү:'u',ф:'f',х:'h',һ:'h',ц:'ts',ч:'ch',ш:'sh',щ:'sh',ъ:'',ы:'y',і:'i',ь:'',э:'e',ю:'yu',я:'ya' };
+  let taken = new Set();   // тізімдегі және Firebase «бос емес» деген логиндер
+  let autoLogin = true;    // мұғалім логинді өзі жазса — өшеді
+  function suggestLogin(name) {
+    const words = name.toLowerCase().split('').map((c) => LAT[c] ?? c).join('').split(/[^a-z0-9]+/).filter(Boolean);
+    let base = words.slice(0, 2).join('.').slice(0, 26);
+    if (!base) return '';
+    if (base.length < 3) base += '.oqushy';
+    let login = base;
+    for (let i = 2; taken.has(login); i++) login = base + i;
+    return login;
+  }
+  $('a-name').oninput = () => { if (autoLogin) $('a-login').value = suggestLogin($('a-name').value); };
+  $('a-login').oninput = () => { autoLogin = !$('a-login').value; };
+
   let leaving = false;
   s.watch((access) => {
     if (leaving) return;
@@ -147,17 +193,20 @@
     try {
       const list = await s.listMembers();
       list.sort((a, b) => (a.role === b.role ? (a.name || '').localeCompare(b.name || '', 'kk') : a.role === 'teacher' ? -1 : 1));
+      for (const m of list) taken.add(m.login);
       const students = list.filter((m) => m.role === 'student').length;
       $('count').textContent = `Оқушы: ${students} · Мұғалім: ${list.length - students}`;
       const tbody = $('rows');
       tbody.replaceChildren();
-      if (!list.length) tbody.innerHTML = '<tr><td colspan="5" class="empty">Әзірге ешкім жоқ</td></tr>';
+      if (!list.length) tbody.innerHTML = '<tr><td colspan="7" class="empty">Әзірге ешкім жоқ</td></tr>';
       for (const m of list) {
         const tr = document.createElement('tr');
         const date = typeof m.createdAt === 'number' ? new Date(m.createdAt).toLocaleDateString('ru-RU') : '';
-        tr.innerHTML = '<td class="name"></td><td class="login"></td><td><span class="role"></span></td><td class="date"></td><td class="act"></td>';
+        tr.innerHTML = '<td class="name"></td><td class="login"></td><td class="pass"></td><td class="grade"></td><td><span class="role"></span></td><td class="date"></td><td class="act"></td>';
         tr.querySelector('.name').textContent = m.name || '';
         tr.querySelector('.login').textContent = m.login || '';
+        passCell(tr.querySelector('.pass'), m);
+        gradeCell(tr.querySelector('.grade'), m);
         const role = tr.querySelector('.role');
         role.textContent = ROLE[m.role] || m.role;
         if (m.role === 'teacher') role.classList.add('teacher');
@@ -171,6 +220,54 @@
         tbody.appendChild(tr);
       }
     } catch (e) { show($('list-msg'), s.errorText(e)); }
+  }
+
+  const button = (text, onclick) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'ghost'; b.textContent = text; b.onclick = () => onclick(b);
+    return b;
+  };
+  const shareText = (login, password, grade) =>
+    `«Математикалық детектив» курсы${grade ? ` (${grade}-сынып)` : ''}\n${COURSE_URL}\nЛогин: ${login}\nҚұпия сөз: ${password}`;
+
+  function passCell(td, m) {
+    if (!m.password) {
+      const none = document.createElement('span');
+      none.className = 'none';
+      none.textContent = m.role === 'teacher' ? 'сақталмайды' : 'ескі жазба: сақталмаған';
+      td.append(none);
+      return;
+    }
+    const code = document.createElement('code');
+    const mask = '••••••••';
+    code.textContent = mask;
+    td.append(code,
+      button('Көрсету', (b) => {
+        const hidden = code.textContent === mask;
+        code.textContent = hidden ? m.password : mask;
+        b.textContent = hidden ? 'Жасыру' : 'Көрсету';
+      }), ' ',
+      button('Көшіру', async (b) => {
+        try { await navigator.clipboard.writeText(shareText(m.login, m.password, m.grade)); b.textContent = 'Көшірілді ✓'; }
+        catch { code.textContent = m.password; b.textContent = 'Қолмен көшіріңіз'; }
+        setTimeout(() => { b.textContent = 'Көшіру'; }, 2000);
+      }));
+  }
+
+  function gradeCell(td, m) {
+    const sel = document.createElement('select');
+    sel.setAttribute('aria-label', 'Сыныбы: ' + (m.name || m.login));
+    for (const g of ['', '7', '8', '7-8']) {
+      if (g === '' && m.grade) continue;
+      sel.add(new Option(g || '—', g, false, g === String(m.grade || '')));
+    }
+    sel.onchange = async () => {
+      if (!sel.value) return;
+      sel.disabled = true;
+      try { await s.setGrade(m.uid, sel.value); await load(); }
+      catch (e) { show($('list-msg'), s.errorText(e)); sel.value = String(m.grade || ''); sel.disabled = false; }
+    };
+    td.append(sel);
   }
 
   // Бірінші басу — сұрау, екіншісі — орындау (браузер терезесінсіз).
@@ -189,21 +286,30 @@
     ev.preventDefault();
     const out = $('add-msg'), btn = ev.target.querySelector('.primary');
     const name = $('a-name').value.trim();
-    const login = $('a-login').value.trim().toLowerCase();
+    let login = $('a-login').value.trim().toLowerCase();
+    const grade = $('a-grade').value;
     const password = $('a-pass').value.trim();
     const role = $('a-role').value;
     $('share').hidden = true;
     if (!name) return show(out, 'Аты-жөнін жазыңыз.');
     if (!/^[a-z0-9._-]{3,30}$/.test(login)) return show(out, 'Логин: 3–30 таңба, тек латын әріптері, сандар, нүкте, сызықша.');
     if (password.length < 6) return show(out, 'Құпия сөз кемінде 6 таңбадан тұруы керек.');
+    if (!grade) return show(out, 'Сыныпты таңдаңыз.');
     btn.disabled = true; out.hidden = true;
     try {
-      await s.createMember({ name, login, password, role });
-      show(out, `${name} қосылды.`, true);
-      $('share-text').textContent =
-        `«Математикалық детектив» курсы\n${COURSE_URL}\nЛогин: ${login}\nҚұпия сөз: ${password}`;
+      for (let tries = 0; ; tries++) {
+        try { await s.createMember({ name, login, password, role, grade }); break; }
+        catch (e) {
+          // Рұқсаты алынған адамның логині Firebase-те бос емес болып қалады: автоматты логинге келесі нөмірді береміз.
+          if (!autoLogin || tries >= 5 || e.code !== 'auth/email-already-in-use') throw e;
+          taken.add(login); login = suggestLogin(name);
+        }
+      }
+      taken.add(login);
+      show(out, role === 'student' ? `${name} қосылды. Логин мен құпия сөз тізімде сақталды.` : `${name} қосылды. Құпия сөзді қазір көшіріп алыңыз: ол сақталмайды.`, true);
+      $('share-text').textContent = shareText(login, password, grade);
       $('share').hidden = false;
-      $('a-name').value = ''; $('a-login').value = ''; $('a-pass').value = newPassword(); $('a-role').value = 'student';
+      $('a-name').value = ''; $('a-login').value = ''; $('a-pass').value = newPassword(); $('a-role').value = 'student'; autoLogin = true;
       load();
     } catch (e) { show(out, s.errorText(e)); }
     btn.disabled = false;

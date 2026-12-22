@@ -67,8 +67,27 @@ body { color: var(--md-ink); background: #f6f5fb; }
 @media (max-width:640px){ .md-hero{padding:22px 18px} .md-hero h1{font-size:1.5em} .md-table{font-size:.88em} }
 @media (min-width:768px){ #siteNav { min-height: 100vh; } }
 .box-head .box-icon, .box-head img { margin-right: 6px; }
-
 .ODNP-WordBorder { min-width:58px; min-height:54px; margin:5px !important; border:2px solid #c4b5fd !important; border-radius:12px; background:#f5f3ff; color:#1e1b4b; font-weight:800; }
+
+.md-map-item small .md-g { display:inline-block; width:auto; height:auto; background:#fff; color:var(--md-violet); border-radius:6px; padding:0 6px; margin-right:3px; font-size:.9em; }
+.md-check { background:#fff; border:1px solid #ddd6fe; border-radius:12px; padding:10px 14px; margin:8px 0; }
+.md-check summary { cursor:pointer; font-weight:700; color:var(--md-ink); }
+.md-check p { margin:8px 0 0; color:#064e3b; }
+.md-video { position:relative; width:100%; max-width:760px; margin:0 auto 10px; aspect-ratio:16/9; background:#1e1b4b; border-radius:14px; overflow:hidden; }
+.md-video iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+.md-venn { text-align:center; } .md-venn svg { max-width:320px; width:100%; height:auto; }
+/* сынып деңгейлері (сайттағы экспорт) */
+.md-grade { margin:0 0 28px; }
+.md-grade-h { margin:0 0 16px !important; font-size:1em !important; }
+.md-grade-h button { width:100%; display:flex; align-items:center; gap:14px; text-align:left; border:0; border-radius:16px; padding:16px 20px; cursor:pointer; color:#fff; background:linear-gradient(90deg,#5b21b6,#7c3aed); font:inherit; }
+.md-grade[data-grade="8"] .md-grade-h button { background:linear-gradient(90deg,#92400e,#b45309); }
+.md-grade-h button:focus-visible { outline:3px solid var(--md-gold); outline-offset:3px; }
+.md-grade-h b { font-size:1.25rem; white-space:nowrap; } .md-grade-h span { flex:1; font-size:.95rem; opacity:.95; }
+.md-grade-h i { font-style:normal; font-size:.88rem; font-weight:700; background:rgba(255,255,255,.18); border-radius:999px; padding:5px 12px; white-space:nowrap; }
+.md-grade-body[hidden] { display:none !important; }
+@media (max-width:640px){ .md-grade-h button { flex-wrap:wrap; gap:6px 12px; padding:14px 16px; } .md-grade-h span { order:3; flex-basis:100%; } .md-grade-h i { margin-left:auto; } }
+@media (max-width:640px){ .md-table { display:block; overflow-x:auto; } .md-table th, .md-table td { padding:7px 8px; } }
+
 </style>
 <script>
 function mdKk(){
@@ -82,6 +101,12 @@ function mdKk(){
 }
 function mdNav(){ if(window.innerWidth<768 && window.jQuery && window.myTheme && !document.body.classList.contains('siteNav-off')){ jQuery('body').addClass('siteNav-off'); try{myTheme.navExpanded(false); myTheme.params('add');}catch(e){} } }
 document.addEventListener('DOMContentLoaded',function(){mdKk(); setTimeout(mdNav,0);}); window.addEventListener('load',function(){mdKk(); setTimeout(mdKk,1500);});
+// Сынып деңгейлері: mdGrade('7'|'8'|'7-8') — өз сыныбының бөлімін ашады, екіншісін жинайды.
+function mdOpen(sec,on){ var b=sec.querySelector('.md-grade-h button'); sec.querySelector('.md-grade-body').hidden=!on;
+ b.setAttribute('aria-expanded',on); b.querySelector('i').textContent=on?'Жинау ▲':'Ашу ▼';
+ if(on) window.dispatchEvent(new Event('resize')); }
+function mdGrade(g){ g=String(g||''); document.querySelectorAll('.md-grade').forEach(function(s){ mdOpen(s, !/^[78]$/.test(g) || s.dataset.grade===g); }); }
+document.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('.md-grade-h button'); if(b) mdOpen(b.closest('.md-grade'), b.getAttribute('aria-expanded')!=='true'); });
 </script>
 </head>
 <body class="exe-export exe-web-site">
@@ -109,10 +134,10 @@ document.addEventListener('DOMContentLoaded',function(){mdKk(); setTimeout(mdNav
 <header class="main-header"> <p class="page-counter"> <span class="page-counter-label">Page </span><span class="page-counter-content"> <strong class="page-counter-current-page">1</strong><span class="page-counter-sep">/</span><strong class="page-counter-total">8</strong></span></p>
 
 <div class="package-header"><p class="package-title">Математикалық детектив: логика мен есептер әлемі</p>
-<p class="package-subtitle">7–9-сынып оқушыларына арналған онлайн-курс</p></div>
+<p class="package-subtitle">7–8-сынып оқушыларына арналған онлайн-курс</p></div>
 <div class="page-header"><h1 class="page-title">Басты бет</h1></div>
 </header><div id="page-content-20261203012458VJLSD5" class="page-content">
-<article id="20261203012458APBPXX" class="box">
+<article id="20261222132141UCP2MU" class="box">
 <header class="box-head">
 <div class="box-icon exe-icon">
 <img src="theme/icons/objectives.png" alt="" style="display:block;object-fit:contain;">
@@ -122,15 +147,17 @@ document.addEventListener('DOMContentLoaded',function(){mdKk(); setTimeout(mdNav
 <span>Toggle content</span>
 </button></header>
 <div class="box-content">
-<div id="20261203012458CF13KW" class="idevice_node text" data-idevice-path="idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;20261203012458CF13KW&quot;}">
+<div id="2026122213214156P2AY" class="idevice_node text" data-idevice-path="idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;2026122213214156P2AY&quot;}">
 <div class="exe-text-template"><div class="textIdeviceContent"><div class="exe-text-activity"><div><div class="exe-text">
 <div class="md-hero">
-  <div class="md-hero-badge">BILIM ACADEMY · 7–9 СЫНЫП</div>
+  <div class="md-hero-badge">BILIM ACADEMY · 7–8 СЫНЫП</div>
   <h1>Математикалық детектив: логика мен есептер әлемі</h1>
   <p>Сен — жас детективсің. Алдыңда жеті құпия іс тұр. Әр істе теорияны оқисың, ойын ойнайсың,
   тест тапсырасың және <b>улика</b> — бір цифр аласың. Жеті істің соңында барлық улика бір кодқа жиналып,
   <b>құпия сейфті</b> ашады.</p>
-  <div class="md-hero-stats"><span>🕵️ 7 іс</span><span>🎮 13 ойын</span><span>⏱ 2–3 сағат</span><span>🇰🇿 қазақ тілінде</span></div>
+  <p>Әр бетте екі деңгей бар: алдымен <b>7-сынып</b> материалы, оның астында сол тақырыптың күрделірек <b>8-сынып</b> нұсқасы.
+  Өз сыныбың автоматты түрде ашылады, екіншісін тақырыбын басып аша аласың.</p>
+  <div class="md-hero-stats"><span>🕵️ 7 іс</span><span>🎓 2 деңгей: 7 және 8-сынып</span><span>🎬 16 видеосабақ</span><span>🇰🇿 қазақ тілінде</span></div>
 </div>
 <h2>Курстың мақсаты</h2>
 <p>Логикалық ойлауды дамыту, сандық заңдылықтарды табуға үйрету және математиканы өмірлік жағдайларда қолдану.</p>
@@ -139,11 +166,12 @@ document.addEventListener('DOMContentLoaded',function(){mdKk(); setTimeout(mdNav
 <li>ақиқат және жалған тұжырымдарды ажыратасың, «және», «немесе», «емес» байланыстарын қолданасың;</li>
 <li>арифметикалық және геометриялық тізбектерді жалғастырасың;</li>
 <li>жұмбақ есептерді, жас туралы және логикалық кесте есептерін шешесің;</li>
-<li>пайыз, уақыт, жол және ақшаға байланысты өмірлік есептерді есептейсің.</li>
+<li>пайыз, уақыт, жол және ақшаға байланысты өмірлік есептерді есептейсің;</li>
+<li><b>8-сынып:</b> импликация, прогрессия формулалары, квадрат теңдеу, күрделі пайыз және Дирихле принципін қолданасың.</li>
 </ul></div><p class="clearfix"></p></div></div></div></div>
 </div>
 </div>
-</article><article id="20261203012458OPNDXO" class="box">
+</article><article id="202612221321411K98GA" class="box">
 <header class="box-head">
 <div class="box-icon exe-icon">
 <img src="theme/icons/roadmap.png" alt="" style="display:block;object-fit:contain;">
@@ -153,21 +181,21 @@ document.addEventListener('DOMContentLoaded',function(){mdKk(); setTimeout(mdNav
 <span>Toggle content</span>
 </button></header>
 <div class="box-content">
-<div id="20261203012458PQ66JE" class="idevice_node text" data-idevice-path="idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;20261203012458PQ66JE&quot;}">
+<div id="2026122213214105GW72" class="idevice_node text" data-idevice-path="idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;2026122213214105GW72&quot;}">
 <div class="exe-text-template"><div class="textIdeviceContent"><div class="exe-text-activity"><div><div class="exe-text">
 <div class="md-map">
-  <div class="md-map-item"><b>1</b><span>Логикаға кіріспе</span><small>Үш қорап құпиясы</small></div>
-  <div class="md-map-item"><b>2</b><span>Сандық заңдылықтар</span><small>Шифрланған сейф</small></div>
-  <div class="md-map-item"><b>3</b><span>Қызықты жұмбақтар</span><small>Жұмбақ хат</small></div>
-  <div class="md-map-item"><b>4</b><span>Құпия сандар</span><small>Құпия кроссворд</small></div>
-  <div class="md-map-item"><b>5</b><span>Өмірдегі математика</span><small>Дүкендегі жұмбақ</small></div>
-  <div class="md-map-item"><b>6</b><span>Күрделі логика</span><small>Кім кінәлі?</small></div>
-  <div class="md-map-item md-map-final"><b>7</b><span>Қорытынды іс</span><small>Сейфті аш!</small></div>
+  <div class="md-map-item"><b>1</b><span>Логикаға кіріспе</span><small><b class="md-g">7</b> Үш қорап құпиясы</small><small><b class="md-g">8</b> Эйлер–Венн, импликация</small></div>
+  <div class="md-map-item"><b>2</b><span>Сандық заңдылықтар</span><small><b class="md-g">7</b> Шифрланған сейф</small><small><b class="md-g">8</b> Прогрессия формулалары</small></div>
+  <div class="md-map-item"><b>3</b><span>Қызықты жұмбақтар</span><small><b class="md-g">7</b> Жұмбақ хат</small><small><b class="md-g">8</b> Бірлескен жұмыс, инвариант</small></div>
+  <div class="md-map-item"><b>4</b><span>Құпия сандар</span><small><b class="md-g">7</b> Құпия кроссворд</small><small><b class="md-g">8</b> Квадрат теңдеу</small></div>
+  <div class="md-map-item"><b>5</b><span>Өмірдегі математика</span><small><b class="md-g">7</b> Дүкендегі жұмбақ</small><small><b class="md-g">8</b> Күрделі пайыз, қоспа</small></div>
+  <div class="md-map-item"><b>6</b><span>Күрделі логика</span><small><b class="md-g">7</b> Кім кінәлі?</small><small><b class="md-g">8</b> Дирихле принципі</small></div>
+  <div class="md-map-item md-map-final"><b>7</b><span>Қорытынды іс</span><small><b class="md-g">7</b> Сейфті аш!</small><small><b class="md-g">8</b> Екінші сейф</small></div>
 </div>
 <h2>Қалай оқимыз?</h2>
 <ol class="md-steps">
 <li><b>Іс туралы</b> оқы — не болғанын біл.</li>
-<li><b>Теория</b> мен <b>мысалды</b> мұқият талда.</li>
+<li><b>Теория</b> мен <b>мысалды</b> мұқият талда, <b>видеосабақты</b> көр.</li>
 <li><b>Ойындарда</b> жаттық — қате болса, түсіндірмені оқып, қайта ойна.</li>
 <li><b>Қорытынды тестте</b> 60%-дан жоғары жина — <b>улика</b> аласың.</li>
 </ol>

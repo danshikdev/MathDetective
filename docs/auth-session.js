@@ -5,7 +5,7 @@ import {
   updatePassword, reauthenticateWithCredential, EmailAuthProvider,
 } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
 import {
-  getDatabase, ref, get, set, remove, serverTimestamp,
+  getDatabase, ref, get, set, update, remove, serverTimestamp,
 } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js';
 import { firebaseConfig, bootstrapTeachers } from './firebase-config.js';
 
@@ -56,13 +56,18 @@ export async function changePassword(oldPass, newPass) {
 }
 
 // Мұғалім жаңа қатысушы ашады. Бөлек Firebase данасы мұғалімнің сессиясын өшірмейді.
-export async function createMember({ name, login: loginName, password, role }) {
+// grade: '7' | '8' | '7-8'. Оқушының құпия сөзі members/{uid} ішінде сақталады: оны тек мұғалімдер мен
+// оқушының өзі оқи алады. Мұғалімнің құпия сөзі дерекқорға жазылмайды.
+export async function createMember({ name, login: loginName, password, role, grade }) {
   const helper = initializeApp(firebaseConfig, 'creator-' + Date.now());
   const helperAuth = initializeAuth(helper, { persistence: inMemoryPersistence });
   const cred = await createUserWithEmailAndPassword(helperAuth, toEmail(loginName), password);
   await updateProfile(cred.user, { displayName: name });
   await signOut(helperAuth);
-  await set(memberRef(cred.user.uid), { name, login: loginOf(cred.user.email), role, createdAt: serverTimestamp() });
+  await set(memberRef(cred.user.uid), {
+    name, login: loginOf(cred.user.email), role, grade, createdAt: serverTimestamp(),
+    ...(role === 'student' ? { password } : {}),
+  });
   return cred.user.uid;
 }
 
@@ -70,6 +75,7 @@ export async function listMembers() {
   const snap = await get(ref(db, 'members'));
   return Object.entries(snap.val() || {}).map(([uid, m]) => ({ uid, ...m }));
 }
+export const setGrade = (uid, grade) => update(memberRef(uid), { grade });
 export const removeMember = (uid) => remove(memberRef(uid));
 export const currentUid = () => auth.currentUser && auth.currentUser.uid;
 

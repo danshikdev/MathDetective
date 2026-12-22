@@ -156,6 +156,7 @@ def game(type_: str, data: dict, instructions: str = "", after_html: str | None 
 class Block:
     def __init__(self, name: str, components: list[Component], icon: str = ""):
         self.name, self.components, self.icon, self.id = name, components, icon, new_id()
+        self.grade: int | None = None  # 7 / 8; None — ортақ блок
 
 
 class Page:

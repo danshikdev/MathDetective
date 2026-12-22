@@ -20,6 +20,12 @@ function mdKk(){
 }
 function mdNav(){ if(window.innerWidth<768 && window.jQuery && window.myTheme && !document.body.classList.contains('siteNav-off')){ jQuery('body').addClass('siteNav-off'); try{myTheme.navExpanded(false); myTheme.params('add');}catch(e){} } }
 document.addEventListener('DOMContentLoaded',function(){mdKk(); setTimeout(mdNav,0);}); window.addEventListener('load',function(){mdKk(); setTimeout(mdKk,1500);});
+// Сынып деңгейлері: mdGrade('7'|'8'|'7-8') — өз сыныбының бөлімін ашады, екіншісін жинайды.
+function mdOpen(sec,on){ var b=sec.querySelector('.md-grade-h button'); sec.querySelector('.md-grade-body').hidden=!on;
+ b.setAttribute('aria-expanded',on); b.querySelector('i').textContent=on?'Жинау ▲':'Ашу ▼';
+ if(on) window.dispatchEvent(new Event('resize')); }
+function mdGrade(g){ g=String(g||''); document.querySelectorAll('.md-grade').forEach(function(s){ mdOpen(s, !/^[78]$/.test(g) || s.dataset.grade===g); }); }
+document.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('.md-grade-h button'); if(b) mdOpen(b.closest('.md-grade'), b.getAttribute('aria-expanded')!=='true'); });
 </script>"""
 
 PROPS = {
